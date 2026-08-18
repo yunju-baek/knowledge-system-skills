@@ -1,0 +1,4 @@
+interface:
+  display_name: "자료 코퍼스 구축"
+  short_description: "원본 수집, 검증, 추출, 생애주기를 재현 가능하게 관리"
+  default_prompt: "Use $curate-source-corpus to build a verified, reproducible corpus from the supplied source materials."

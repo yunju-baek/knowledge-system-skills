@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Knowledge-system stage manifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "stage",
+    "status",
+    "config_sha256",
+    "lock_sha256",
+    "code",
+    "inputs",
+    "outputs",
+    "gates",
+    "determinism"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "stage": {"enum": ["01-corpus", "02-index", "03-rag", "04-graph", "05-ontology", "06-service"]},
+    "status": {"enum": ["candidate", "failed", "validated", "approved", "published", "deprecated", "rolled_back"]},
+    "config_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "lock_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "code": {
+      "type": "object",
+      "required": ["revision", "dirty"],
+      "properties": {
+        "revision": {"type": "string", "minLength": 1},
+        "dirty": {"type": "boolean"},
+        "version": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "inputs": {"type": "array", "items": {"$ref": "#/$defs/fileRecord"}},
+    "outputs": {"type": "array", "items": {"$ref": "#/$defs/fileRecord"}},
+    "gates": {"type": "object", "additionalProperties": {"type": "boolean"}},
+    "determinism": {
+      "type": "object",
+      "required": ["mode", "seed"],
+      "properties": {
+        "mode": {"enum": ["bitwise", "functional"]},
+        "seed": {"type": "integer"},
+        "tolerance": {"type": ["number", "null"], "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "warnings": {"type": "array", "items": {"type": "string"}},
+    "created_at": {"type": "string"},
+    "finished_at": {"type": "string"},
+    "hostname": {"type": "string"},
+    "run_id": {"type": "string"},
+    "runtime_seconds": {"type": "number", "minimum": 0}
+  },
+  "$defs": {
+    "fileRecord": {
+      "type": "object",
+      "required": ["path", "sha256", "size"],
+      "properties": {
+        "path": {"type": "string", "pattern": "^(?!/)(?![A-Za-z]:).*"},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "size": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

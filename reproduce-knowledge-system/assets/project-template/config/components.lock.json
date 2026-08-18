@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "runtime": {
+    "implementation": "knowledge-pipeline-reference",
+    "version": "1.0.0",
+    "python": ">=3.11"
+  },
+  "extractors": {
+    "plain_text": "builtin-v1",
+    "docx": "builtin-ooxml-v1",
+    "pdf": "opendataloader-pdf-runtime-version",
+    "hwp_hwpx": "unhwp-runtime-version"
+  },
+  "index": {
+    "lexical": "sqlite-fts5-runtime-version",
+    "vector": "signed-feature-hash-v1",
+    "dimension": 256
+  },
+  "generator": {
+    "mode": "extractive-v1",
+    "external_model": null
+  },
+  "determinism": {
+    "random_seed": 0,
+    "stable_input_sort": true,
+    "container_image_digest": null
+  }
+}

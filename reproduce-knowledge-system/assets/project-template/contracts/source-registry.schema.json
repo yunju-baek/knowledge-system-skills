@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Portable source registry record",
+  "type": "object",
+  "required": [
+    "source_id",
+    "series_id",
+    "relative_path",
+    "sha256",
+    "size",
+    "mime",
+    "status",
+    "eligible",
+    "is_latest"
+  ],
+  "properties": {
+    "source_id": {"type": "string", "minLength": 1},
+    "series_id": {"type": "string", "minLength": 1},
+    "relative_path": {"type": "string", "pattern": "^(?!/)(?![A-Za-z]:).*"},
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "size": {"type": "integer", "minimum": 0},
+    "mime": {"type": "string", "minLength": 1},
+    "publisher": {"type": ["string", "null"]},
+    "source_url": {"type": ["string", "null"]},
+    "attachment_url": {"type": ["string", "null"]},
+    "published_at": {"type": ["string", "null"]},
+    "effective_at": {"type": ["string", "null"]},
+    "version_rank": {"type": ["string", "number", "null"]},
+    "status": {
+      "enum": [
+        "discovered",
+        "collected",
+        "verified",
+        "active",
+        "needs-human-check",
+        "superseded",
+        "duplicate",
+        "excluded"
+      ]
+    },
+    "eligible": {"type": "boolean"},
+    "is_latest": {"type": "boolean"},
+    "supersedes": {"type": ["string", "null"]},
+    "duplicate_of": {"type": ["string", "null"]},
+    "extraction": {"type": ["object", "null"]},
+    "review": {"type": ["object", "null"]}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"eligible": {"const": true}}},
+      "then": {
+        "properties": {
+          "status": {"const": "active"},
+          "is_latest": {"const": true}
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

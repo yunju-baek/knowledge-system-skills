@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "knowledge-pipeline-reference"
+version = "1.0.0"
+description = "Portable offline reference pipeline for evidence-backed knowledge search"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+knowledge-pipeline = "knowledge_pipeline.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

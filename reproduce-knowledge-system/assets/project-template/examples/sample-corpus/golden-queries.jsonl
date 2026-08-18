@@ -1,0 +1,2 @@
+{"allowed_titles":["가상 연구지원 프로그램 운영기준 개정본"],"expectation":{"answer_status":"supported","forbidden_claims":[],"required_claims":["구매 전 승인"]},"forbidden_document_ids":[],"forbidden_titles":["가상 연구지원 프로그램 운영기준 초안"],"id":"sample-equipment-approval","query":"100만 원 이상 장비 구매는 언제 승인받아야 하나?"}
+{"allowed_titles":["가상 출장비 처리 지침"],"expectation":{"answer_status":"supported","forbidden_claims":[],"required_claims":["7일 이내"]},"forbidden_document_ids":[],"forbidden_titles":[],"id":"sample-lodging-evidence","query":"숙박비 증빙은 언제 제출해야 하나?"}

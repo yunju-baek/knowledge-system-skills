@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Portable source metadata record",
+  "type": "object",
+  "required": ["relative_path", "series_id", "status", "is_latest", "title"],
+  "properties": {
+    "relative_path": {"type": "string", "pattern": "^(?!/)(?![A-Za-z]:).*"},
+    "series_id": {"type": "string", "minLength": 1},
+    "status": {"enum": ["active", "needs-human-check", "superseded", "duplicate", "excluded"]},
+    "is_latest": {"type": "boolean"},
+    "title": {"type": "string", "minLength": 1},
+    "publisher": {"type": ["string", "null"]},
+    "source_url": {"type": ["string", "null"]},
+    "attachment_url": {"type": ["string", "null"]},
+    "published_at": {"type": ["string", "null"]},
+    "effective_at": {"type": ["string", "null"]},
+    "version_rank": {"type": ["string", "number", "null"]},
+    "supersedes": {"type": ["string", "null"]},
+    "duplicate_of": {"type": ["string", "null"]},
+    "review": {"type": ["object", "null"]}
+  },
+  "additionalProperties": false
+}

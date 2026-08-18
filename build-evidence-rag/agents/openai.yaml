@@ -1,0 +1,4 @@
+interface:
+  display_name: "근거형 RAG 구축"
+  short_description: "색인 기반 근거 회수, 인용, 평가가 가능한 RAG 구축"
+  default_prompt: "Use $build-evidence-rag to create an evidence-bound RAG pipeline from the verified indexes."

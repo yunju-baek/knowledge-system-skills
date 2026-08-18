@@ -1,0 +1,4 @@
+interface:
+  display_name: "검색 색인 구축"
+  short_description: "검증 코퍼스에서 재현 가능한 어휘·벡터 색인 구축"
+  default_prompt: "Use $build-search-index to build and verify lexical and vector indexes from the approved corpus."

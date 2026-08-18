@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Portable Knowledge Search</title>
+  <style>
+    body{font-family:system-ui,sans-serif;max-width:880px;margin:48px auto;padding:0 20px;color:#172033}
+    form{display:flex;gap:8px}input{flex:1;padding:12px;border:1px solid #aab3c2;border-radius:8px}button{padding:12px 18px;border:0;border-radius:8px;background:#2056b3;color:white}
+    pre{white-space:pre-wrap;background:#f4f6f9;padding:16px;border-radius:8px;line-height:1.55}small{color:#667085}
+  </style>
+</head>
+<body>
+  <h1>Portable Knowledge Search</h1>
+  <p><small>선택된 원문 근거만 사용하는 오프라인 참조 서비스</small></p>
+  <form id="search"><input id="query" required maxlength="2000" placeholder="질문을 입력하세요"><button>검색</button></form>
+  <h2>답변</h2><pre id="answer">질문을 입력하세요.</pre>
+  <script>
+    document.querySelector('#search').addEventListener('submit',async event=>{
+      event.preventDefault(); const query=document.querySelector('#query').value;
+      const response=await fetch('answer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query})});
+      const data=await response.json(); document.querySelector('#answer').textContent=data.answer||data.error||JSON.stringify(data,null,2);
+    });
+  </script>
+</body>
+</html>

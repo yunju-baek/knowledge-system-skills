@@ -1,0 +1,53 @@
+schema_version = 1
+
+[project]
+id = "portable-knowledge-system"
+reproducibility_mode = "functional"
+locale = "C.UTF-8"
+timezone = "UTC"
+
+[paths]
+sources = "data/sources"
+source_metadata = "data/source-metadata.jsonl"
+state = "state"
+work = ".work"
+artifacts = "artifacts"
+golden_queries = "tests/golden/queries.jsonl"
+
+[corpus]
+trust_supplied_corpus = true
+require_currentness_metadata = false
+chunk_max_chars = 1200
+chunk_overlap_chars = 150
+
+[index]
+lexical_engine = "sqlite-fts5"
+vector_engine = "signed-feature-hash"
+vector_dimension = 256
+
+[rag]
+top_k = 5
+lexical_weight = 1.0
+vector_weight = 1.0
+generator_mode = "extractive"
+max_answer_sentences = 4
+
+[graph]
+min_term_frequency = 2
+max_terms = 200
+max_terms_per_segment = 12
+
+[ontology]
+version = "1.0.0"
+approved_structural_relations = ["HAS_SEGMENT", "MENTIONS", "CO_OCCURS"]
+
+[service]
+version = "1.0.0"
+host = "127.0.0.1"
+port = 8080
+public_base_path = "/"
+
+[quality]
+minimum_retrieval_recall = 0.8
+maximum_forbidden_hit_rate = 0.0
+maximum_unsupported_claim_rate = 0.0

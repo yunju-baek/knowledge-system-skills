@@ -1,0 +1,4 @@
+interface:
+  display_name: "지식검색 웹서비스 게시"
+  short_description: "색인·RAG·그래프·온톨로지를 안전한 검색 서비스로 게시"
+  default_prompt: "Use $publish-knowledge-search to publish and validate a versioned knowledge-search web service."

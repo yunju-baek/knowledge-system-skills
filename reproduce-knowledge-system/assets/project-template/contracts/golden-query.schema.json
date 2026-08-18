@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Golden knowledge-system query",
+  "type": "object",
+  "required": ["id", "query", "forbidden_document_ids", "expectation"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "query": {"type": "string", "minLength": 1},
+    "allowed_document_ids": {"type": "array", "items": {"type": "string"}},
+    "allowed_titles": {"type": "array", "items": {"type": "string"}},
+    "forbidden_document_ids": {"type": "array", "items": {"type": "string"}},
+    "forbidden_titles": {"type": "array", "items": {"type": "string"}},
+    "expected_segment_ids": {"type": "array", "items": {"type": "string"}},
+    "expectation": {
+      "type": "object",
+      "required": ["answer_status"],
+      "properties": {
+        "answer_status": {"enum": ["supported", "conditional", "unknown", "conflicted", "needs-human-check"]},
+        "required_claims": {"type": "array", "items": {"type": "string"}},
+        "forbidden_claims": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

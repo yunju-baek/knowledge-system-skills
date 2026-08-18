@@ -1,0 +1,6 @@
+.git
+.work
+artifacts
+state
+__pycache__
+*.pyc

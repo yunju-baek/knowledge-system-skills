@@ -1,0 +1,6 @@
+.env
+.work/
+artifacts/
+state/runtime/
+__pycache__/
+*.pyc

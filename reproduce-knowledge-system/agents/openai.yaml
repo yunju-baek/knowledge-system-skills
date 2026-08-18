@@ -1,0 +1,4 @@
+interface:
+  display_name: "지식시스템 완전 재현"
+  short_description: "여섯 단계를 계약과 해시로 연결해 전체 시스템을 재현"
+  default_prompt: "Use $reproduce-knowledge-system to bootstrap and replay the complete six-stage knowledge-system pipeline."

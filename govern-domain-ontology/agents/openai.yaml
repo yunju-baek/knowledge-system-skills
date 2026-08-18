@@ -1,0 +1,4 @@
+interface:
+  display_name: "도메인 온톨로지 관리"
+  short_description: "후보와 승인 의미체계를 분리한 온톨로지 구축·검증"
+  default_prompt: "Use $govern-domain-ontology to formalize and govern a domain ontology over the evidence graph."

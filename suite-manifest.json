@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "package": "knowledge-system-skills",
+  "version": "1.0.0",
+  "python": ">=3.11",
+  "entry_skill": "reproduce-knowledge-system",
+  "skills": [
+    "curate-source-corpus",
+    "build-search-index",
+    "build-evidence-rag",
+    "build-evidence-graph",
+    "govern-domain-ontology",
+    "publish-knowledge-search",
+    "reproduce-knowledge-system"
+  ],
+  "stage_order": [
+    "curate-source-corpus",
+    "build-search-index",
+    "build-evidence-rag",
+    "build-evidence-graph",
+    "govern-domain-ontology",
+    "publish-knowledge-search"
+  ],
+  "runtime_template": "reproduce-knowledge-system/assets/project-template"
+}
